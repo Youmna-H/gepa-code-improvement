@@ -1,0 +1,2 @@
+Improve this code. Keep every function’s name and parameters unchanged, and keep the 
+code’s behavior identical for every input. That includes edge cases, invalid inputs, the exceptions it raises and any changes it makes to its arguments: do not add input checks or special cases, and do not change what it returns to match what its name suggests. If it cannot be improved under these rules, return it unchanged.

@@ -1,0 +1,6 @@
+evalplus[perf]==0.3.1
+gepa==0.1.4
+openai>=1.40
+setuptools<81
+matplotlib
+scipy

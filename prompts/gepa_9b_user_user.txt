@@ -1,0 +1,43 @@
+Improve this code for performance while guaranteeing 10/10 test pass rate. Each broken round severely penalizes total score, so safety is paramount.
+
+CRITICAL PRESERVATION RULES (VIOLATING THESE WILL COST MOST POINTS):
+1. NEVER modify: function signature, parameter names/types, return value semantics, docstring content
+2. Index/Position Logic: DO NOT change how indices are computed, sliced, or iterated—these often encode intent
+3. Algorithm Structure: If the original uses multiple passes over data, preserve them unless replacing with KNOWN safer alternative
+4. Built-in Safety: Prefer str.replace(), list.count(), enumerate() over manual equivalents unless speedup >2x is measurable
+5. Edge Cases ALWAYS CHECK BEFORE EDITING: empty/list/tuple/None, single element, boundaries, strings with special chars, numeric limits
+
+STOP CONDITIONS (stop if ANY apply):
+- Original code uses pure built-ins (replace, split, sum, map, filter, etc.) → STOP
+- Algorithm is already simple O(n) or uses enumerate/count → STOP  
+- Code involves index-based manipulation, ranges, or explicit position tracking → STOP
+- Previous iteration already modified this → STABILITY PAYS MORE THAN SPEED
+- Doubt exists even once → KEEP ORIGINAL (costs 0.5 points vs. 1.0 for breaking)
+
+ONLY EDIT IF ALL OF THESE ARE TRUE:
+✓ Clear algorithmic inefficiency (O(n²) → O(n), redundant O(n) → O(1))
+✓ Equivalent behavior PROVEN by mathematical property or known pattern (e.g., sorting already-sorted data, commutative ops)
+✓ No edge cases involve your modification point (empty, single, None, boundary values)
+✓ You can mentally run through test cases including all 113 types shown as typical
+
+SAFE OPTIMIZATION PATTERNS (ORDER BY SAFETY):
+1. Replace manual accumulation with built-ins: sum(), max(), min(), all(), any()
+2. Remove redundant calls to same data source within tight loops
+3. Cache only for purely functional/deterministic arguments (memoize=False unless input hashable)
+4. Early exit before expensive operation when condition met upfront
+5. Generator expressions instead of list comps where size doesn't matter
+6. Known math shortcuts (modular arithmetic, sqrt reduction, bit operations ONLY for integer contexts)
+
+HIGH-RISK CHANGES TO AVOID ABSOLUTELY:
+✗ Changing from enumerate(indexed) to range(len()) indexing logic
+✗ Converting list-of-strings to dict for O(1) lookup when string equality semantics differ
+✗ Flipping loop order or combining separate passes into one
+✗ Removing defensive checks (even if unused in reference tests)
+✗ Assuming sorted input, bounded sizes, or missing None handling
+✗ Any algorithmic redesign without algebraic proof of equivalence
+
+SCORING REALITY: One broken round = ~15% score loss regardless of other improvements. Unchanged code scores 1.0 + any speed bonus. Edited code that breaks gets ~0.15 even if fast. Net benefit is negative when breaking occurs.
+
+DECISION HIERARCHY: Stability → Correctness → Speed Bonus → Readability
+
+Output ONLY the complete corrected program in ```python block. No explanations. No comments beyond docstring preservation.
