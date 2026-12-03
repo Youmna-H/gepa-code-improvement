@@ -1,0 +1,26 @@
+nohup: ignoring input
+<python-env>/lib/python3.11/site-packages/cirron/cirron.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+Watchdog on: heartbeat every 10 min; stops the run if nothing happens for 60 min.
+Load from ground-truth from <cache>/evalplus/413980104ee0339c147ac09653cee3db.pkl
+Load from ground-truth from <cache>/evalplus/85d8d7a406c0686e80353e676189bfee.pkl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hand_test_9b: 68 test tasks x 3 seed(s) x 10 rounds, solver Qwen/Qwen3.5-9B
+  seed 0: mean score 0.838  (0s so far)
+  seed 1: mean score 0.837  (0s so far)
+  seed 2: mean score 0.807  (0s so far)
+
+round  %correct  meanDPS  %changed
+    1      98.5     67.5      11.8
+    2      98.0     67.3       3.9
+    3      98.0     66.9       1.0
+    4      98.0     67.4       2.0
+    5      98.0     67.8       1.5
+    6      97.5     67.8       1.5
+    7      97.5     67.8       0.0
+    8      97.5     67.8       0.0
+    9      97.5     67.8       0.0
+   10      97.5     67.8       0.0
+
+Mean GEPA-style score: 0.827
+Saved <repo>/runs/hand_test_9b.jsonl

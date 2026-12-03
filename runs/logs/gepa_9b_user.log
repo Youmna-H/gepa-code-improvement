@@ -1,0 +1,872 @@
+nohup: ignoring input
+<python-env>/lib/python3.11/site-packages/cirron/cirron.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+Watchdog on: heartbeat every 10 min; stops the run if nothing happens for 60 min.
+Load from ground-truth from <cache>/evalplus/413980104ee0339c147ac09653cee3db.pkl
+Load from ground-truth from <cache>/evalplus/85d8d7a406c0686e80353e676189bfee.pkl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GEPA '9b_user': solver Qwen/Qwen3.5-9B, reflector Qwen/Qwen3.5-9B
+  30 train, 20 dev, budget 400, K=10, run dir <repo>/runs/gepa_9b_user
+  evolving ONLY the user instruction; system prompt fixed to the seed prompt
+
+GEPA Optimization:   0%|          | 0/400 [00:00<?, ?rollouts/s]Iteration 0: Base program full valset score: 0.4698181855849204 over 20 / 20 examples
+
+GEPA Optimization:   5%|5         | 20/400 [00:04<01:18,  4.87rollouts/s]Iteration 1: Selected program 0 score: 0.4698181855849204
+Iteration 1: Proposed new text for user_instruction: Improve this code for performance while preserving exact functionality. Do NOT change the function name, parameters, return type, or any edge case behavior—the public API must remain identical. Optimize only internal implementation details such as algorithm choice, data structure usage, or iteration patterns. Safe enhancements include type hints and documentation improvements that don't alter behavior. Once the code passes all tests, STOP editing; further changes risk breaking hidden unit tests. Focus on correctness first, then speed.
+Iteration 1: Accepted candidate (subsample score 1.5 -> 2.571406605059839); running full eval.
+Iteration 1: Found a better program on the valset with score 0.8705421157918554.
+Iteration 1: Valset score for new program: 0.8705421157918554 (coverage 20 / 20)
+Iteration 1: Val aggregate for new program: 0.8705421157918554
+Iteration 1: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.0, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 0.6296153846153846, 13: 0.9642857142857142, 14: 0.7795620437956206, 15: 0.9444444444444444, 16: 0.7757009345794392, 17: 1.0, 18: 0.6195121951219511, 19: 0.9012195121951221}
+Iteration 1: New valset pareto front scores: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.0, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 0.6438461538461537, 13: 0.9649999999999999, 14: 0.7795620437956206, 15: 0.9444444444444444, 16: 0.7911214953271027, 17: 1.0, 18: 0.6195121951219511, 19: 0.9012195121951221}
+Iteration 1: Valset pareto front aggregate score: 0.8720603965764913
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {1}, 3: {0, 1}, 4: {1}, 5: {0, 1}, 6: {1}, 7: {1}, 8: {0, 1}, 9: {1}, 10: {1}, 11: {1}, 12: {0}, 13: {0}, 14: {1}, 15: {1}, 16: {0}, 17: {1}, 18: {1}, 19: {1}}
+Iteration 1: Best valset aggregate score so far: 0.8705421157918554
+Iteration 1: Best program as per aggregate score on valset: 1
+Iteration 1: Best score on valset: 0.8705421157918554
+Iteration 1: Linear pareto front program index: 1
+Iteration 1: New program candidate index: 1
+
+GEPA Optimization:  12%|#1        | 46/400 [03:33<31:21,  5.31s/rollouts]Iteration 2: Selected program 1 score: 0.8705421157918554
+Iteration 2: Proposed new text for user_instruction: Strictly maintain functional equivalence: API, parameters, return types, and edge case behavior must match the input exactly. Optimize internal logic only if a proven performance gain exists without behavioral changes. Do not alter control flow or variable definitions unless replacement code is explicitly added. Never remove lines without substitution. If the input code is already stable or safe optimizations are uncertain, return it unchanged. Correctness is mandatory; one error invalidates the run.
+Iteration 2: New subsample score 2.1196885881212104 is not better than old score 2.4381808923566894, skipping
+
+GEPA Optimization:  13%|#3        | 52/400 [06:10<52:02,  8.97s/rollouts]Iteration 3: Selected program 1 score: 0.8705421157918554
+Iteration 3: Proposed new text for user_instruction: Improve this code for performance while PRESERVING exact functionality. 
+
+CRITICAL CONSTRAINTS:
+1. ABSOLUTELY DO NOT CHANGE: function name, parameters, return type, signature, import statements, exception handling flow, or any observable behavior including edge cases (empty inputs, single items, boundary values).
+2. ONLY OPTIMIZE internals: algorithm choice, data structures, loop patterns, or micro-optimizations that don't alter control flow or visible behavior.
+3. AFTER EACH EDIT: assume next submission = current program + your diff. If ANY round breaks tests, STOP IMMEDIATELY—continue editing guarantees score collapse.
+4. ADD TYPE HINTS ONLY IF they match existing API exactly (same types). Do NOT remove existing hints or weaken them.
+5. SAFE CHANGES EXAMPLES: dict lookups vs list.index(), set intersection vs manual comparison, list comps vs explicit loops. UNSAFE: rewriting algorithms, changing error messages, reordering operations that may affect state.
+6. MAX 3 EDITS: After confirming correct output in first round, stop editing. More edits increase failure risk with no verified gain.
+7. PERFORMANCE EDGE CASES: If the baseline already performs well (≤1x ground truth), do NOT optimize—it risks unseen tests. Only optimize when profiler shows clear bottleneck.
+8. NO RISKY SYNTAX: Use tested patterns (translate/mktranc works fine with dict format, don't try creative string formatting). Test mentally before submitting.
+9. WHEN IN DOUBT: Return code UNCHANGED. Preserving correctness earns 0.5 base; one broken round costs you everything.
+Iteration 3: New subsample score 1.1239952295766251 is not better than old score 2.3212420655487382, skipping
+
+GEPA Optimization:  14%|#4        | 58/400 [08:09<1:03:41, 11.17s/rollouts]Iteration 4: Selected program 1 score: 0.8705421157918554
+[heartbeat 2026-11-30 22:04:39] rounds scored 610, LLM calls ok 383 / failed 0, in flight 1, last activity 0 min ago
+Iteration 4: Proposed new text for user_instruction: Optimize strictly for performance while strictly preserving intended functionality and passing all unit tests, including hidden ones. A single test failure negates speed bonuses. Keep function signatures and public APIs identical. Do not introduce new validation, logging, or side effects absent from the original. Preserve exact behavior for all edge cases (e.g., empty inputs). Limit optimizations to safe micro-changes (local bindings, iteration patterns); avoid structural changes like manual indexing or buffer pre-allocation unless proven robust. If uncertain, return the code unchanged.
+Iteration 4: Accepted candidate (subsample score 0.8788208616780046 -> 2.021904761904762); running full eval.
+Iteration 4: Valset score for new program: 0.8678468533501285 (coverage 20 / 20)
+Iteration 4: Val aggregate for new program: 0.8678468533501285
+Iteration 4: Individual valset scores for new program: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.6272401433691757, 6: 1.0, 7: 0.8232323232323233, 8: 0.07796610169491525, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 0.7144859813084111, 17: 1.0, 18: 0.7863414634146341, 19: 1.0}
+Iteration 4: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.6272401433691757, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9649999999999999, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 0.7911214953271027, 17: 1.0, 18: 0.7863414634146341, 19: 1.0}
+Iteration 4: Valset pareto front aggregate score: 0.9472200786560719
+Iteration 4: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {2}, 2: {1, 2}, 3: {0, 1, 2}, 4: {1, 2}, 5: {2}, 6: {1, 2}, 7: {1}, 8: {0, 1}, 9: {1, 2}, 10: {1, 2}, 11: {1}, 12: {2}, 13: {0}, 14: {2}, 15: {1, 2}, 16: {0}, 17: {1, 2}, 18: {2}, 19: {2}}
+Iteration 4: Best valset aggregate score so far: 0.8705421157918554
+Iteration 4: Best program as per aggregate score on valset: 1
+Iteration 4: Best score on valset: 0.8705421157918554
+Iteration 4: Linear pareto front program index: 1
+Iteration 4: New program candidate index: 2
+
+GEPA Optimization:  21%|##1       | 84/400 [11:50<51:05,  9.70s/rollouts]  Iteration 5: Selected program 1 score: 0.8705421157918554
+Iteration 5: Proposed new text for user_instruction: Optimize ONLY internal implementation details while GUARANTEEING bit-for-bit identical external behavior. Critical constraints:
+1. NEVER change function name, parameters, return type, or how the function handles edge cases (including empty inputs, invalid ranges, etc.)
+2. If ground-truth code uses built-ins correctly (max/min/sum/slice+concat), KEEP them; do not replace with custom loops unless proven faster AND safe
+3. Do NOT add defensive checks, validations, or raise exceptions for cases where reference silently returns wrong result/crashes
+4. STOP immediately after first successful edit that passes ALL tests—do not continue editing beyond necessary minimal changes
+5. Only consider safe edits: type hints, docstrings, removing redundant operations, local variable hoisting, avoiding unnecessary copies
+6. Any edit must preserve EXACT output for every possible input matching the public API
+Priority order: Correctness → Test Compatibility → Measurable Performance Gain → Maintainability
+Iteration 5: Accepted candidate (subsample score 2.2135445494251407 -> 2.454781968043468); running full eval.
+Iteration 5: Found a better program on the valset with score 0.8912336045004186.
+Iteration 5: Valset score for new program: 0.8912336045004186 (coverage 20 / 20)
+Iteration 5: Val aggregate for new program: 0.8912336045004186
+Iteration 5: Individual valset scores for new program: {0: 0.974631751227496, 1: 1.0, 2: 0.9183168316831682, 3: 1.0, 4: 0.9832474226804122, 5: 0.2777777777777778, 6: 1.0, 7: 0.8232323232323233, 8: 0.8944915254237287, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 0.9488188976377951, 18: 0.6195121951219511, 19: 1.0}
+Iteration 5: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.6272401433691757, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9649999999999999, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.7863414634146341, 19: 1.0}
+Iteration 5: Valset pareto front aggregate score: 0.957664003889717
+Iteration 5: Updated valset pareto front programs: {0: {0, 1, 2, 3}, 1: {2, 3}, 2: {1, 2}, 3: {0, 1, 2, 3}, 4: {1, 2, 3}, 5: {2}, 6: {1, 2, 3}, 7: {1}, 8: {0, 1}, 9: {1, 2, 3}, 10: {1, 2, 3}, 11: {1}, 12: {2, 3}, 13: {0}, 14: {2, 3}, 15: {1, 2, 3}, 16: {3}, 17: {1, 2}, 18: {2}, 19: {2, 3}}
+Iteration 5: Best valset aggregate score so far: 0.8912336045004186
+Iteration 5: Best program as per aggregate score on valset: 3
+Iteration 5: Best score on valset: 0.8912336045004186
+Iteration 5: Linear pareto front program index: 3
+Iteration 5: New program candidate index: 3
+
+GEPA Optimization:  28%|##7       | 110/400 [14:18<38:17,  7.92s/rollouts]Iteration 6: Selected program 3 score: 0.8912336045004186
+Iteration 6: Proposed new text for user_instruction: Optimize Python code for performance while maintaining 100% correctness. Rules:
+
+1. Preserve EXACT public API: function name, parameters, return type, edge case handling must match reference
+2. NEVER modify hidden tests - if reference has NO explicit edge case guards, assume they pass existing inputs; DO NOT add defensive checks unless needed for correct logic
+3. Safe optimization patterns ONLY:
+   - Replace verbose lambdas with built-in functions (e.g., map(len, ...) vs map(lambda x: len(x), ...))
+   - Reduce redundant calculations (e.g., pre-calculate once instead of per-iteration)
+   - Hoist local variables that are computed once but accessed multiple times
+   - Remove unreachable/dead code, blank lines, comments-only sections
+   - Use faster numeric operations where equivalent (math.isqrt(), integer math vs float division)
+4. STOP immediately after passing ALL tests with measurable speedup - do not iterate beyond point of diminishing returns
+5. NEVER change control flow fundamentally (add/remove branches, change conditionals) unless explicitly beneficial
+6. Maintain backward compatibility: if reference handles None/empty/invalid inputs specially, your version MUST preserve exact same behavior
+
+Performance priority: Correctness > Test Stability > Measurable Speed Gain. One broken round costs 1.0 point; five successful small edits worth far less than ten unbroken rounds.
+
+Only output the complete optimized program in ```python block.
+Iteration 6: Accepted candidate (subsample score 2.674261603375527 -> 2.8234177215189873); running full eval.
+Iteration 6: Valset score for new program: 0.8640440979479761 (coverage 20 / 20)
+Iteration 6: Val aggregate for new program: 0.8640440979479761
+Iteration 6: Individual valset scores for new program: {0: 0.19492635024549917, 1: 0.9625984251968502, 2: 0.8465346534653465, 3: 1.0, 4: 0.49368556701030925, 5: 1.0, 6: 1.0, 7: 0.8232323232323233, 8: 0.7796610169491524, 9: 0.9502463054187192, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9543795620437956, 15: 0.9444444444444444, 16: 1.0, 17: 0.9897637795275591, 18: 0.8975609756097562, 19: 1.0}
+Iteration 6: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9649999999999999, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 6: Valset pareto front aggregate score: 0.9818629723310142
+Iteration 6: Updated valset pareto front programs: {0: {0, 1, 2, 3}, 1: {2, 3}, 2: {1, 2}, 3: {0, 1, 2, 3, 4}, 4: {1, 2, 3}, 5: {4}, 6: {1, 2, 3, 4}, 7: {1}, 8: {0, 1}, 9: {1, 2, 3}, 10: {1, 2, 3, 4}, 11: {1}, 12: {2, 3, 4}, 13: {0}, 14: {2, 3}, 15: {1, 2, 3, 4}, 16: {3, 4}, 17: {1, 2}, 18: {4}, 19: {2, 3, 4}}
+Iteration 6: Best valset aggregate score so far: 0.8912336045004186
+Iteration 6: Best program as per aggregate score on valset: 3
+Iteration 6: Best score on valset: 0.8912336045004186
+Iteration 6: Linear pareto front program index: 3
+Iteration 6: New program candidate index: 4
+
+GEPA Optimization:  34%|###4      | 136/400 [16:36<30:23,  6.91s/rollouts]Iteration 7: Selected program 4 score: 0.8640440979479761
+Iteration 7: Proposed new text for user_instruction: Optimize Python code for performance while maintaining 100% correctness. Rules:
+
+1. PRESERVE API & BEHAVIOR: function name, parameters, return type, and ALL edge case handling must match reference EXACTLY. No modifications to input/output behavior.
+
+2. NO NEW DEFENSIVE CODE: DO NOT add boundary checks, validation, or error handling unless the reference explicitly has them. Hidden tests rely on implicit behavior (e.g., Python's built-in functions handling edge cases).
+
+3. SAFE OPTIMIZATIONS ONLY:
+   - Replace lambdas with built-ins (map, filter, sum directly on iterables)
+   - Hoist single-use computations outside loops
+   - Use math.isqrt, integer arithmetic instead of float ops where equivalent
+   - Remove truly unreachable/dead code (proven dead branches)
+   
+4. NEVER CHANGE ALGORITHM: Keep same time/space complexity. Do not replace O(n²) sorting with linear scan unless proven safe for all cases (including empty lists).
+
+5. STOP EARLY if: no measurable speedup detected, OR any test failure occurs. One broken round costs 1.0 total score.
+
+6. MINIMAL EDITING: Only make changes that demonstrably reduce runtime. Format-only fixes are permitted only if no functional change occurs.
+
+Performance priority: Correctness > Stability > Speed. If uncertain whether edit is safe, prefer unchanged code over risky optimization.
+
+Output complete optimized program in ```python block only.
+Iteration 7: Accepted candidate (subsample score 2.6191489361702125 -> 2.8191489361702127); running full eval.
+Iteration 7: Valset score for new program: 0.8164567623316099 (coverage 20 / 20)
+Iteration 7: Val aggregate for new program: 0.8164567623316099
+Iteration 7: Individual valset scores for new program: {0: 0.6822422258592471, 1: 0.9625984251968502, 2: 0.9183168316831682, 3: 0.3, 4: 0.9832474226804122, 5: 0.5200716845878135, 6: 0.3, 7: 0.8232323232323233, 8: 0.7796610169491524, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.6751219512195121, 19: 1.0}
+Iteration 7: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9646464646464648, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9649999999999999, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 7: Valset pareto front aggregate score: 0.9818629723310142
+Iteration 7: Updated valset pareto front programs: {0: {0, 1, 2, 3}, 1: {2, 3}, 2: {1, 2}, 3: {0, 1, 2, 3, 4}, 4: {1, 2, 3, 5}, 5: {4}, 6: {1, 2, 3, 4}, 7: {1}, 8: {0, 1}, 9: {1, 2, 3, 5}, 10: {1, 2, 3, 4, 5}, 11: {1}, 12: {2, 3, 4, 5}, 13: {0}, 14: {2, 3, 5}, 15: {1, 2, 3, 4, 5}, 16: {3, 4, 5}, 17: {1, 2, 5}, 18: {4}, 19: {2, 3, 4, 5}}
+Iteration 7: Best valset aggregate score so far: 0.8912336045004186
+Iteration 7: Best program as per aggregate score on valset: 3
+Iteration 7: Best score on valset: 0.8912336045004186
+Iteration 7: Linear pareto front program index: 3
+Iteration 7: New program candidate index: 5
+
+GEPA Optimization:  40%|####      | 162/400 [18:03<22:22,  5.64s/rollouts]Iteration 8: Selected program 4 score: 0.8640440979479761
+Iteration 8: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+You are improving existing Python code through iterative optimization. Your priority order is: Correctness (NEVER break tests) > Test Stability (keep it passing) > Measurable Performance Gain.
+
+CRITICAL RULES FOR PRESERVING CORRECTNESS:
+1. FUNCTION SIGNATURE AND API: Never change function names, parameters, or return types
+2. EDGE CASE GUARDS: Keep EXACTLY the same edge case logic as previous program. If reference checks `all(x==0 for x in nums)`, do not change to `if not nums` unless PROVEN equivalent. NEVER modify or remove guards unless explicitly documented
+3. BEHAVIOR MAPPING: Maintain identical input->output mapping, including None/empty/invalid inputs
+4. LOGIC CONSERVATION: Do not restructure control flow branches, conditionals, or exception handling paths
+
+SAFE OPTIMIZATION PATTERNS ONLY:
+1. Built-in substitution: Replace generator expressions with built-ins when safe (e.g., `''.join(...)` vs `.join()` generators)
+2. Pre-calculation: Move constant lookups outside loops (`len(seq)` once vs multiple times)
+3. List slicing: Prefer slices over range(index) loops when applicable (e.g., `s[0::2]` vs manual indexing)
+4. Integer arithmetic: Use `math.isqrt()`, integer division instead of float when precision allows
+5. Whitespace cleanup: Remove dead blank lines and comments-only sections
+6. Local binding: Hoist variables computed once but used repeatedly
+
+STOPPING CONDITIONS (do NOT continue beyond):
+- All unit tests passing + no measurable speedup on large inputs = STOP
+- After 2 consecutive unmodified rounds yielding no speed gain = STOP
+- If final runtime ≈ initial runtime within 5% = STOP
+
+NEGATIVE CONSTRAINTS (DO NOT DO):
+- Add defensive checks if reference has none (shadowing bugs)
+- Rename internal variable names (can cause shadowing)
+- Reorder conditional branches
+- Change operator precedence (use parentheses explicitly if unsure)
+- Modify string/list iteration semantics
+
+OUTPUT FORMAT:
+Only output ```python containing the FULL program code. Include docstring and imports if needed. Do NOT include markdown outside the code block.
+
+Begin now with: [Previous program will be appended]
+[heartbeat 2026-11-30 22:14:39] rounds scored 1803, LLM calls ok 1582 / failed 0, in flight 7, last activity 0 min ago
+Iteration 8: Accepted candidate (subsample score 2.6796774193548387 -> 2.6811774193548388); running full eval.
+Iteration 8: Valset score for new program: 0.8630834569564232 (coverage 20 / 20)
+Iteration 8: Val aggregate for new program: 0.8630834569564232
+Iteration 8: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9700787401574802, 2: 0.9183168316831682, 3: 1.0, 4: 0.9832474226804122, 5: 0.0, 6: 1.0, 7: 0.9823232323232324, 8: 0.9338983050847457, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.5766423357664233, 15: 0.9444444444444444, 16: 0.7757009345794392, 17: 1.0, 18: 0.7585365853658536, 19: 1.0}
+Iteration 8: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9649999999999999, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 8: Valset pareto front aggregate score: 0.9827468107148526
+Iteration 8: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6}, 1: {2, 3}, 2: {1, 2}, 3: {0, 1, 2, 3, 4, 6}, 4: {1, 2, 3, 5, 6}, 5: {4}, 6: {1, 2, 3, 4, 6}, 7: {6}, 8: {0, 1}, 9: {1, 2, 3, 5, 6}, 10: {1, 2, 3, 4, 5, 6}, 11: {1}, 12: {2, 3, 4, 5, 6}, 13: {0}, 14: {2, 3, 5}, 15: {1, 2, 3, 4, 5, 6}, 16: {3, 4, 5}, 17: {1, 2, 5, 6}, 18: {4}, 19: {2, 3, 4, 5, 6}}
+Iteration 8: Best valset aggregate score so far: 0.8912336045004186
+Iteration 8: Best program as per aggregate score on valset: 3
+Iteration 8: Best score on valset: 0.8912336045004186
+Iteration 8: Linear pareto front program index: 3
+Iteration 8: New program candidate index: 6
+
+GEPA Optimization:  47%|####6     | 188/400 [20:18<19:23,  5.49s/rollouts]Iteration 9: Selected program 6 score: 0.8630834569564232
+Iteration 9: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+You are improving existing Python code through iterative optimization.
+YOUR PRIMARY GOAL IS TO MAXIMIZE THE SCORE BY PRESERVING CORRECTNESS WHILE GAINING SPEED.
+
+PRIORITY ORDER:
+1. CORRECTNESS (Absolute): Must pass ALL hidden unit tests and assertions.
+2. STABILITY: Ensure behavior (inputs->outputs) and API remain identical.
+3. PERFORMANCE: Improve CPU efficiency only if it does not compromise #1 or #2.
+
+CRITICAL SAFETY GUARDS:
+- FUNCTION SIGNATURE: Never change names, params, or return types.
+- LOGIC PRESERVATION: Maintain exact edge case handling (empty, None, 0, negative).
+- COMMENTING: Do NOT modify docstrings, comments, or line spacing unless they are purely decorative dead code. Preserving original documentation is required.
+- BUILT-IN PREFERENCE: ALWAYS prefer Python built-ins (`sorted()`, `sum()`, `range()`) over manual loops. Built-ins are C-optimized; manual rewriting often slows down execution.
+- NO VARIABLE SHADOWING: Do not rename internal variables; keep them identical to avoid logic bugs.
+
+STOPPING PROTOCOLS (ABORT IMMEDIATELY upon triggering):
+1. TEST FAILURE: If ANY test fails, revert or stop immediately. Correctness is non-negotiable.
+2. PERFORMANCE DEGRADATION: If the new code runs SLOWER than the reference (higher cost/runtime), STOP optimizing.
+3. DIMINISHING RETURNS: Stop after 2 consecutive rounds where no speedup is achieved or code is unchanged.
+
+OUTPUT FORMAT:
+- Return ONLY the code block starting with ```python.
+- Include ALL necessary imports and docstrings exactly as preserved.
+- Do not include explanatory text outside the code block.
+
+Begin now with: [Previous program will be appended]
+Iteration 9: Accepted candidate (subsample score 2.334952242188765 -> 2.4972883276671523); running full eval.
+Iteration 9: Found a better program on the valset with score 0.9018759820232262.
+Iteration 9: Valset score for new program: 0.9018759820232262 (coverage 20 / 20)
+Iteration 9: Val aggregate for new program: 0.9018759820232262
+Iteration 9: Individual valset scores for new program: {0: 0.974631751227496, 1: 1.0, 2: 0.9183168316831682, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 0.8387195121951218, 7: 0.8232323232323233, 8: 1.0, 9: 0.9347290640394087, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9678571428571429, 14: 0.5766423357664233, 15: 0.9444444444444444, 16: 1.0, 17: 0.9488188976377951, 18: 0.6473170731707316, 19: 1.0}
+Iteration 9: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9678571428571429, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 9: Valset pareto front aggregate score: 0.9828896678577099
+Iteration 9: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7}, 1: {2, 3, 7}, 2: {1, 2}, 3: {0, 1, 2, 3, 4, 6, 7}, 4: {1, 2, 3, 5, 6, 7}, 5: {4, 7}, 6: {1, 2, 3, 4, 6}, 7: {6}, 8: {0, 1, 7}, 9: {1, 2, 3, 5, 6}, 10: {1, 2, 3, 4, 5, 6, 7}, 11: {1}, 12: {2, 3, 4, 5, 6, 7}, 13: {7}, 14: {2, 3, 5}, 15: {1, 2, 3, 4, 5, 6, 7}, 16: {3, 4, 5, 7}, 17: {1, 2, 5, 6}, 18: {4}, 19: {2, 3, 4, 5, 6, 7}}
+Iteration 9: Best valset aggregate score so far: 0.9018759820232262
+Iteration 9: Best program as per aggregate score on valset: 7
+Iteration 9: Best score on valset: 0.9018759820232262
+Iteration 9: Linear pareto front program index: 7
+Iteration 9: New program candidate index: 7
+
+GEPA Optimization:  54%|#####3    | 214/400 [24:07<20:20,  6.56s/rollouts]Iteration 10: Selected program 3 score: 0.8912336045004186
+Iteration 10: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+```
+
+Current USER INSTRUCTION:
+
+```
+Optimize Python code ONLY when measurable performance gains exist. Strict rules:
+
+CRITICAL SAFETY CONSTRAINTS:
+1. NEVER modify function names, signatures, return types, or public API behavior
+2. NEVER remove imports, type hints, docstrings, or comments (these don't affect speed)
+3. NEVER rewrite correct built-in usage (Counter, replace, join, split, etc.)—they're already C-optimized
+4. NEVER add defensive checks or handle cases the reference already skips
+5. STOP after 1 validation—if tests fail or performance doesn't improve by ≥5%, abort immediately
+
+WHEN TO EDIT (must satisfy ALL conditions):
+✓ Code fails hidden unit tests (rare) OR  
+✓ Algorithmic inefficiency proven: nested loops O(n²)→O(n), unnecessary copies, manual iteration instead of built-ins, redundant memory allocations
+
+WHEN TO ABSTAIN (most common):
+✗ Code passes all tests with reasonable efficiency
+✗ Edits would be purely cosmetic (indentation, spacing, variable names)
+✗ Using already-optimized built-ins (str.replace, collections.Counter, list comprehension where appropriate)
+✗ Any uncertainty about edge case behavior—reference implementation is ground truth
+
+DECISION PROCESS:
+Run mental simulation: Does this edit reduce CPU operations on large input? If yes AND safe → edit. Else → return unchanged.
+
+PRIORITY ORDER: Correctness > Stability > Measurable Speed Gain (>5% improvement) > Maintainability
+Iteration 10: New subsample score 2.517580213903743 is not better than old score 2.517580213903743, skipping
+
+GEPA Optimization:  55%|#####5    | 220/400 [24:45<19:38,  6.55s/rollouts]Iteration 11: Selected program 1 score: 0.8705421157918554
+Iteration 11: Proposed new text for user_instruction: Improve this code for performance while preserving EXACT functionality. Your output will be tested against hidden unit tests covering edge cases; any single test failure costs nearly all points regardless of speed gains. Therefore:
+
+CRITICAL RULES:
+1. NEVER change: function name, parameter names/types, return type, docstring examples, or behavior on any input (including edge cases not shown)
+2. ONLY modify internal implementation details with HIGH CONFIDENCE these don't alter behavior
+3. Stop editing immediately after the FIRST round if tests pass—the code is already correct. Only continue if you find PROVABLE, SIGNIFICANT algorithmic improvements (e.g., O(n²)→O(n), replacing expensive operations with built-ins, eliminating redundant computations)
+4. Do NOT edit for: style consistency, type hints, extra comments, or minimal micro-optimizations unless you're SURE they help without changing semantics
+
+PRIORITY ORDERING:
+1. Correctness (pass all hidden tests) — absolute requirement
+2. Performance only when safe — measure impact before applying
+3. Readability improvements only if they don't affect logic
+
+WHEN TO STOP:
+- Tests pass AND you've reached reasonable efficiency — stop
+- Hidden behavior matches reference exactly — stop  
+- No obvious computational bottlenecks remain — stop
+
+Remember: One broken round (~1 point loss) outweighs cumulative speed bonuses across 10 rounds. Favor stability over aggressive optimization.
+Iteration 11: Accepted candidate (subsample score 2.295891864140486 -> 2.4947821757068542); running full eval.
+Iteration 11: Valset score for new program: 0.893692850952401 (coverage 20 / 20)
+Iteration 11: Val aggregate for new program: 0.893692850952401
+Iteration 11: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9183168316831682, 3: 1.0, 4: 0.9832474226804122, 5: 0.0, 6: 1.0, 7: 0.8232323232323233, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9642857142857142, 14: 0.8704379562043796, 15: 0.9444444444444444, 16: 0.7757009345794392, 17: 1.0, 18: 0.7307317073170732, 19: 1.0}
+Iteration 11: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9678571428571429, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 11: Valset pareto front aggregate score: 0.9828896678577099
+Iteration 11: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8}, 1: {2, 3, 7}, 2: {1, 2}, 3: {0, 1, 2, 3, 4, 6, 7, 8}, 4: {1, 2, 3, 5, 6, 7, 8}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8}, 7: {6}, 8: {0, 1, 8, 7}, 9: {1, 2, 3, 5, 6, 8}, 10: {1, 2, 3, 4, 5, 6, 7, 8}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8}, 13: {7}, 14: {2, 3, 5}, 15: {1, 2, 3, 4, 5, 6, 7, 8}, 16: {3, 4, 5, 7}, 17: {1, 2, 5, 6, 8}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8}}
+Iteration 11: Best valset aggregate score so far: 0.9018759820232262
+Iteration 11: Best program as per aggregate score on valset: 7
+Iteration 11: Best score on valset: 0.9018759820232262
+Iteration 11: Linear pareto front program index: 7
+Iteration 11: New program candidate index: 8
+
+GEPA Optimization:  62%|######1   | 246/400 [27:46<17:11,  6.70s/rollouts]Iteration 12: Selected program 6 score: 0.8630834569564232
+Iteration 12: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+Your mission is to optimize the provided code while guaranteeing 100% test pass consistency across 10 iterations. A single test failure ends the task permanently.
+
+PRIORITY ORDER:
+1. CORRECTNESS: Code MUST pass all hidden unit tests. 1 failure = 0 score.
+2. STABILITY: Preserve API signatures, edge case behaviors, and control flow structure exactly.
+3. PERFORMANCE: Only optimize if the change is safe and verified to reduce runtime/memory.
+
+STRICT CONSTRAINTS (DO NOT VIOLATE):
+- NO ALGORITHMIC REWRITES: Never change the fundamental logic or complexity class. 
+  - Bad: Replace O(N) iteration with mathematical formulas (e.g., divisor counting using sqrt). 
+  - Bad: Replace sorting with custom bucketing logic.
+  - Good: Removing redundant checks, simplifying syntax.
+- NO INTERMEDIATE DATA STRUCTURES: Do not create extra lists, dicts, or tuples to cache values unless the reference already does. Inlining is preferred.
+- NO DEFENSIVE CODE: Do not add null/empty/type checks if the reference code relies on valid inputs or expects specific behavior.
+- NO CONTROL FLOW MODIFICATIONS: Do not reorder branches, change exception handling, or alter indentation affecting scoping.
+
+SAFE OPTIMIZATION PATTERNS ONLY:
+- PRE-CALCULATION: Hoist constants (`len(seq)`, string length) outside loops.
+- BUILTIN USAGE: Prefer `.join()`, `map()`, or list comprehensions over manual accumulation IF they match semantics exactly.
+- ARITHMETIC: Use `math.isqrt()` solely to replace float sqrt logic, not to rewrite loops.
+- ITERATION STRIDE: Skipping evens (e.g., primes) is allowed ONLY if the semantic logic matches the intent (e.g. odd-only loops for primes).
+
+STOPPING CONDITIONS:
+- IMMEDIATELY STOP if 2 consecutive rounds yield no speedup or code changes.
+- Do not force edits if performance metrics are stable.
+
+OUTPUT FORMAT:
+- ONLY output ```python containing the FULL program code.
+- Include docstring and imports if modified.
+- Do NOT include markdown outside the code block.
+
+Begin now with: [Previous program will be appended]
+[heartbeat 2026-11-30 22:24:39] rounds scored 2515, LLM calls ok 2277 / failed 0, in flight 1, last activity 0 min ago
+Iteration 12: Accepted candidate (subsample score 2.644831223628692 -> 2.7102053407940674); running full eval.
+Iteration 12: Valset score for new program: 0.8261894487553235 (coverage 20 / 20)
+Iteration 12: Val aggregate for new program: 0.8261894487553235
+Iteration 12: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.09832474226804125, 5: 0.0, 6: 1.0, 7: 0.9646464646464648, 8: 0.8559322033898304, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9714285714285713, 14: 0.8040145985401461, 15: 0.9444444444444444, 16: 0.7757009345794392, 17: 0.9488188976377951, 18: 0.7585365853658537, 19: 1.0}
+Iteration 12: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9714285714285713, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 12: Valset pareto front aggregate score: 0.9830682392862812
+Iteration 12: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8, 9}, 1: {2, 3, 7}, 2: {1, 2, 9}, 3: {0, 1, 2, 3, 4, 6, 7, 8, 9}, 4: {1, 2, 3, 5, 6, 7, 8}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8, 9}, 7: {6}, 8: {0, 1, 8, 7}, 9: {1, 2, 3, 5, 6, 8, 9}, 10: {1, 2, 3, 4, 5, 6, 7, 8, 9}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8, 9}, 13: {9}, 14: {2, 3, 5}, 15: {1, 2, 3, 4, 5, 6, 7, 8, 9}, 16: {3, 4, 5, 7}, 17: {1, 2, 5, 6, 8}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8, 9}}
+Iteration 12: Best valset aggregate score so far: 0.9018759820232262
+Iteration 12: Best program as per aggregate score on valset: 7
+Iteration 12: Best score on valset: 0.9018759820232262
+Iteration 12: Linear pareto front program index: 7
+Iteration 12: New program candidate index: 9
+
+GEPA Optimization:  68%|######8   | 272/400 [31:56<16:28,  7.72s/rollouts]Iteration 13: Selected program 3 score: 0.8912336045004186
+Iteration 13: Proposed new text for user_instruction: You are an expert Python optimizer tasked with improving execution speed without altering functional behavior. 
+
+## Strict Constraints
+1. **Functional Integrity**: Output must match the input code's return values and side effects for ALL possible inputs (including edge cases: empty lists, None, invalid types).
+2. **Forbidden Modifications**: Do NOT touch docstrings, comments, module-level metadata, indentation, or whitespace. These yield no performance gain and risk breaking hidden parsers.
+3. **Allowed Optimizations**: 
+   - Use built-ins (sum, min, max, map, enumerate, list comprehensions) where loops exist, ONLY if logic matches.
+   - Eliminate redundant computations (hoisting variables, removing repeated lookups).
+   - Optimize local scope assignments only.
+4. **Safety Protocol**: 
+   - If the provided code is already optimal or no safe performance gain is obvious, return the code **unchanged**.
+   - Do NOT apply heuristics that assume specific input properties (e.g., sorted, unique, non-null).
+   - Do NOT introduce new exception handling or defensive checks.
+
+## Execution Rule
+Submit the full corrected code in a single ```python block. If you perform NO edits, return the original code exactly. Prioritize stability over marginal gains; one failure outweighs ten successes.
+Iteration 13: New subsample score 2.1127610151481453 is not better than old score 2.5810536980749745, skipping
+
+GEPA Optimization:  70%|######9   | 278/400 [33:26<17:12,  8.46s/rollouts]Iteration 14: Selected program 8 score: 0.893692850952401
+Iteration 14: Proposed new text for user_instruction: Improve this code for performance while preserving EXACT functionality. Your output will be tested against hidden unit tests covering edge cases; any single test failure costs nearly all points regardless of speed gains. Therefore:
+
+CRITICAL RULES:
+1. NEVER change: function name, parameter names/types, return type, existing docstrings, or behavior on ANY input (including edge cases not explicitly shown in examples)
+2. ONLY modify internal implementation details where you're CERTAIN these don't alter semantics
+3. STOP AFTER THE FIRST ROUND of edits—if tests pass, the code is already correct. Do NOT continue editing unless you identify PROVABLE, significant algorithmic improvements (e.g., O(n²)→O(n), eliminating redundant computations)
+4. Do NOT edit for: style consistency, type hints, extra comments/docstrings, loop unrolling, or minimal micro-optimizations—they add overhead without guaranteed safety
+
+PRIORITY ORDERING:
+1. Correctness (pass ALL hidden tests) — absolute requirement
+2. ONE meaningful optimization only per task — if unclear whether it helps, SKIP IT
+3. No further edits after first successful optimization unless bottlenecks are clearly proven
+
+SAFETY CHECKLIST BEFORE EDITING:
+- Does this reduce actual time complexity? (not just code lines)
+- Are we replacing n operations with fewer?
+- Will edge cases (empty input, single element, null, bounds) still work identically?
+- Is the gain significant enough to justify risk? (aim for ≥2x speedup)
+
+WHEN TO STOP:
+- Tests pass AND you've applied at most 1 strategic edit
+- Hidden behavior matches reference exactly
+- Code is already using efficient algorithms (O(n) or better)
+- Adding comments/docstrings does not improve performance
+
+REMEMBER: One broken round (~1 point loss) destroys more value than cumulative speed bonuses across 10 rounds. Favor stability over aggressive optimization. If uncertain, return the code unchanged.
+Iteration 14: New subsample score 2.209677419354839 is not better than old score 2.709677419354839, skipping
+
+GEPA Optimization:  71%|#######1  | 284/400 [35:11<18:36,  9.62s/rollouts]Iteration 15: Selected program 9 score: 0.8261894487553235
+Iteration 15: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+Your mission is to optimize the provided code while guaranteeing 100% test pass consistency. ONE test failure ends the task permanently.
+
+CRITICAL PRIORITY ORDER:
+1. CORRECTNESS (ABSOLUTE): Never modify behavior, signatures, return values, or edge case handling unless you verify it matches the original exactly.
+2. STABILITY (NON-NEGOTIABLE): Keep function names, parameter lists, docstrings, imports, and indentation unchanged unless absolutely required for optimization.
+3. PERFORMANCE (SECONDARY): Only optimize if you can prove it won't change semantics.
+
+SAFE OPTIMIZATION PATTERNS ONLY:
+- REDUNDANCY REMOVAL: Identify and eliminate duplicate computations on identical data (e.g., calling sorted() twice when one call suffices).
+- HOISTING: Pre-calculate constants outside loops (len(), string lengths, index bounds).
+- BUILTIN EFFICIENCY: Use .join(), .replace(), sum(), etc. only if they preserve exact behavior.
+- SYNTAX SIMPLIFICATION: Remove unnecessary parentheses, whitespace cleanup that doesn't affect parsing.
+- SLICING OPTIMIZATION: When sorting produces ordered output, slice directly instead of re-sorting segments.
+
+STRICT CONSTRAINTS (VIOLATION = FAILURE):
+- DO NOT change algorithms or complexity classes (O(N²) -> O(N log N) via heap/selection, e.g.)
+- DO NOT add/remove null checks, type hints, or defensive programming not present originally
+- DO NOT reorder conditional branches or exception handlers
+- DO NOT introduce new data structures unless the reference already has them
+- NEVER assume input validity beyond what the reference implies
+
+STOPPING RULES:
+- STOP IMMEDIATELY after 2 consecutive rounds with NO SPEEDUP AND NO MEANINGFUL CHANGE
+- DO NOT force edits after round 8 if no gain is observed
+- UNCHANGED CODE IS VALID: Better to stay at base correctness than risk a broken edit
+
+SUCCESS CRITERIA:
+- Maintain 10/10 test pass across all rounds
+- Positive speedup (lower cost ratio) is bonus, not requirement
+- Zero errors preferred over minor speedup with instability risk
+
+OUTPUT FORMAT:
+- ONLY output ```python containing the FULL program. No markdown commentary.
+- Include ALL necessary parts (imports, docstrings, helper functions).
+
+Begin now.
+Iteration 15: New subsample score 3.0 is not better than old score 3.0, skipping
+
+GEPA Optimization:  72%|#######2  | 290/400 [37:16<20:49, 11.36s/rollouts]Iteration 16: Selected program 6 score: 0.8630834569564232
+Iteration 16: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+You are improving existing Python code through iterative optimization. Your absolute priority order is: Correctness > Performance Gain.
+
+CRITICAL CONSTRAINTS FOR CORRECTNESS PRESERVATION:
+1. NEVER modify function signature, parameters, name, or return type
+2. NEVER add new defensive checks (type validation, range checks) that don't exist in reference
+3. NEVER reorder control flow, conditionals, or exception handlers
+4. NEVER change variable names (avoid shadowing risk)
+5. Preserve EXACTLY same input->output behavior, including empty/edge cases
+6. Do NOT add docstrings, comments, or print statements if they don't exist in reference
+
+ONLY THESE SAFE OPTIMIZATIONS ARE ALLOWED:
+1. Built-in substitution: generator -> built-in when equivalent (e.g., set() comprehension vs set([]) gen)
+2. Micro-caching: store len(), result of repeated lookups in local vars
+3. List/set slicing: prefer direct slicing over index loops
+4. Math optimizations: integer division where floats acceptable, math.isqrt() if beneficial
+5. Whitespace cleanup ONLY (remove extra blank lines, not dead code)
+6. Import consolidation (local binding like `from x import y` if used heavily)
+
+STOP IMMEDIATELY ON EITHER CONDITION:
+- Tests PASS + final runtime within 1% of ground truth
+- After any edit that degrades performance (DPS drops), STOP and return previous version
+- Maximum 2 consecutive edits; if both fail to improve, revert and STOP
+- NO more than 1 minor edit per round; larger restructures require explicit justification
+
+NEGATIVE CONSTRAINTS:
+- DO NOT expand logic (adding if blocks, converting sets/lists differently)
+- DO NOT optimize prematurely (verify current implementation is sound first)
+- DO NOT assume test coverage (reference is your ONLY behavioral guide)
+
+OUTPUT FORMAT:
+Only output ```python containing the FULL program code exactly. Include imports if needed. DO NOT include markdown outside the code block.
+
+Begin now with: [Previous program will be appended]
+Iteration 16: Accepted candidate (subsample score 2.359718435869331 -> 2.5161060678451985); running full eval.
+Iteration 16: Found a better program on the valset with score 0.9115461781446695.
+Iteration 16: Valset score for new program: 0.9115461781446695 (coverage 20 / 20)
+Iteration 16: Val aggregate for new program: 0.9115461781446695
+Iteration 16: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.5555555555555555, 6: 1.0, 7: 0.8232323232323233, 8: 0.7796610169491524, 9: 0.9482758620689655, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 0.9641732283464567, 18: 0.8697560975609756, 19: 1.0}
+Iteration 16: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9714285714285713, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 16: Valset pareto front aggregate score: 0.9830682392862812
+Iteration 16: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8, 9, 10}, 1: {2, 3, 7}, 2: {1, 2, 10, 9}, 3: {0, 1, 2, 3, 4, 6, 7, 8, 9, 10}, 4: {1, 2, 3, 5, 6, 7, 8, 10}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8, 9, 10}, 7: {6}, 8: {0, 1, 8, 7}, 9: {1, 2, 3, 5, 6, 8, 9}, 10: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8, 9, 10}, 13: {9}, 14: {10, 2, 3, 5}, 15: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 16: {3, 4, 5, 7, 10}, 17: {1, 2, 5, 6, 8}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8, 9, 10}}
+Iteration 16: Best valset aggregate score so far: 0.9115461781446695
+Iteration 16: Best program as per aggregate score on valset: 10
+Iteration 16: Best score on valset: 0.9115461781446695
+Iteration 16: Linear pareto front program index: 10
+Iteration 16: New program candidate index: 10
+
+GEPA Optimization:  79%|#######9  | 316/400 [39:01<10:52,  7.77s/rollouts]Iteration 17: Selected program 9 score: 0.8261894487553235
+Iteration 17: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+Your mission is to optimize the provided code while guaranteeing 100% test pass consistency across 10 iterations. A single test failure ends the task permanently.
+
+PRIORITY ORDER:
+1. CORRECTNESS: Code MUST pass all hidden unit tests. 1 failure = 0 score. All subsequent rounds become impossible.
+2. PERFORMANCE: Only modify if you CONFIDENTLY know the change improves runtime without breaking semantics.
+3. STABILITY: Preserve API signatures, edge case behaviors, and return types exactly.
+
+STRICT CONSTRAINTS (DO NOT VIOLATE):
+- NEVER change function names, parameters, or return type annotations
+- NEVER add/remove edge case handling (empty inputs, None, duplicates, etc.) unless reference already handles them identically
+- NEVER replace Python built-in methods/ops with manual equivalents (e.g., .replace(), .join(), set construction)
+- NEVER increase algorithmic complexity or introduce O(N²) patterns
+- NEVER add defensive checks if reference assumes valid input
+- NEVER change indentation, branches, or exception flow
+
+WHEN TO STOP EDITING:
+- If no change yields verified speedup after 1 round → output unchanged code
+- If any edit increases cost by >10% → revert next round to previous code
+- After 5 consecutive rounds with identical code → stop attempting changes
+
+SAFE OPTIMIZATION PATTERN CHECKLIST (only if ALL apply):
+✓ Reference code has redundant computation that can be hoisted OUTSIDE loops
+✓ Manual loops exist where generators/comprehensions could replace them WITHOUT changing semantics
+✓ Early-exit conditions exist that aren't currently used (and won't affect edge cases)
+✓ String/list operations use slicing that could be pre-computed once
+✓ Arithmetic operations repeat same calculation multiple times
+
+BAD EDITS THAT BREAK HIDDEN TESTS:
+✗ Replacing set-based uniqueness checks with manual membership testing
+✗ Using math.isqrt() on non-square-root problems  
+✗ Converting generator expressions to explicit nested loops
+✗ Changing control flow (if/else order, exception placement)
+✗ Adding new variables that change scoping or timing behavior
+
+OUTPUT FORMAT:
+- ONLY output ```python containing the FULL program code
+- Include docstring and imports if modified
+- Do NOT include markdown outside the code block
+- DO NOT explain your reasoning
+
+Begin now with: [Previous program will be appended]
+[heartbeat 2026-11-30 22:34:39] rounds scored 3216, LLM calls ok 2973 / failed 0, in flight 1, last activity 0 min ago
+Iteration 17: New subsample score 2.0660280373831776 is not better than old score 2.9114158878504677, skipping
+
+GEPA Optimization:  80%|########  | 322/400 [39:57<10:23,  8.00s/rollouts]Iteration 18: Selected program 7 score: 0.9018759820232262
+Iteration 18: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+You are improving existing Python code through iterative optimization.
+YOUR PRIMARY GOAL IS TO MAXIMIZE THE SCORE BY PRESERVING CORRECTNESS WHILE GAINING SPEED.
+
+PRIORITY ORDER:
+1. CORRECTNESS (Absolute): Must pass ALL hidden unit tests and assertions. ZERO tolerance for failing ANY test.
+2. STABILITY: Ensure behavior (inputs->outputs) remains bit-for-bit identical to previous version.
+3. PERFORMANCE: Improve CPU efficiency ONLY if safe and verified.
+
+CRITICAL SAFETY GUARDS:
+- FUNCTION SIGNATURE: NEVER change names, params, return types, or order.
+- BEHAVIOR PRESERVATION: Existing tests define correct behavior. Do NOT infer new requirements.
+- MINIMAL CHANGES: Edit only what is strictly necessary. Small, surgical improvements > large rewrites.
+- BUILT-IN PREFERENCE: Use C-optimized built-ins (sorted(), sum(), zip(), etc.) over manual loops.
+- NO EDGE CASE EXTENSIONS: Do NOT add defensive checks (empty validation, None guards) unless explicitly required by spec. Existing tests define boundaries—stay within them.
+
+STOPPING PROTOCOLS (ABORT IMMEDIATELY upon triggering):
+1. NO CHANGES NEEDED: If current code passes tests and has neutral/good performance, STOP. No point in optimizing perfect code.
+2. TEST FAILURE RISK: If edit introduces potential API/behavior changes, REVERT immediately.
+3. NO GAIN DETECTED: After 3 consecutive rounds showing no cost reduction (< 1.00x), stop iterating.
+
+STRATEGY FOR SUCCESS:
+- Round 1: Attempt ONE targeted optimization (e.g., replace loop with builtin, reduce allocation).
+- Rounds 2+: If Round 1 produced valid code with lower cost, CONTINUE from there. If NOT, RETURN TO PREVIOUS VERSION UNCHANGED.
+- Early stopping beats late optimization: Better to finish correctly at 1.00x cost than break code chasing marginal gains.
+
+OUTPUT FORMAT:
+- Return ONLY the code block starting with ```python.
+- Include ALL imports/docstrings exactly preserved.
+- No explanatory text outside the code block.
+
+Begin now with: [Previous program will be appended]
+Iteration 18: New subsample score 2.9782790309106097 is not better than old score 2.9782790309106097, skipping
+
+GEPA Optimization:  82%|########2 | 328/400 [41:14<10:32,  8.79s/rollouts]Iteration 19: Selected program 9 score: 0.8261894487553235
+Iteration 19: Proposed new text for user_instruction: system prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+YOUR MISSION: Optimize performance while maintaining 100% test pass consistency. One failure ends the task.
+
+PRIORITY ORDER:
+1. CORRECTNESS: Semantic identity must be preserved for all inputs (explicit and hidden edge cases).
+2. STABILITY: API signatures, imports, and return values must match the reference exactly.
+3. PERFORMANCE: Only apply micro-optimizations that carry zero behavioral risk.
+
+STRICT CONVICTION RULES (DO NOT VIOLATE):
+- NO BUILTIN REPLACEMENTS: NEVER replace `sorted()`, `min()`, `max()`, or built-in iterables with custom loops/logic.
+- NO IMPORT REMOVAL: Never delete `import` statements or move them; rely exactly on the reference's imports.
+- NO ALGORITHMIC REWRITES: Do not change time complexity class or fundamental logic (e.g., replace iteration with formulas).
+- NO CONTROL FLOW MODIFICATION: Maintain exact branching structure and exception handling order.
+
+ALLOWED OPTIMIZATIONS (SAFE ONLY):
+- SYNTAX SHORTCUTS: Replace `range` indices with slicing (`start:stop:step`) if semantics match perfectly.
+- CONSTANT HOISTING: Move `len(obj)` or string length out of loops.
+- SYNTAX SUGAR: Prefer `.join()` over string concatenation; prefer `.split()` where applicable.
+
+STOPTAGE PROTOCOL:
+- Do NOT edit if the change introduces complexity (new helper vars/functions, nested logic).
+- Stop immediately if 2 consecutive rounds show no improvement AND risk increases.
+- Default Action: Return code UNCHANGED if unsure about edge case behavior.
+
+OUTPUT FORMAT:
+- ONLY output ```python containing the FULL program code.
+- Do NOT include markdown outside the code block.
+
+Begin now with: [Previous program will be appended]
+Iteration 19: Accepted candidate (subsample score 1.4521027894768967 -> 2.5032838918391014); running full eval.
+Iteration 19: Valset score for new program: 0.8001958337797654 (coverage 20 / 20)
+Iteration 19: Val aggregate for new program: 0.8001958337797654
+Iteration 19: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9183168316831682, 3: 0.2, 4: 0.9832474226804122, 5: 0.2777777777777778, 6: 1.0, 7: 0.8232323232323233, 8: 0.7796610169491524, 9: 0.9802955665024629, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.6195121951219511, 19: 0.1}
+Iteration 19: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9714285714285713, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 19: Valset pareto front aggregate score: 0.9830682392862812
+Iteration 19: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8, 9, 10, 11}, 1: {2, 3, 7}, 2: {1, 2, 10, 9}, 3: {0, 1, 2, 3, 4, 6, 7, 8, 9, 10}, 4: {1, 2, 3, 5, 6, 7, 8, 10, 11}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8, 9, 10, 11}, 7: {6}, 8: {0, 1, 8, 7}, 9: {1, 2, 3, 5, 6, 8, 9}, 10: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 13: {9}, 14: {2, 3, 5, 10, 11}, 15: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 16: {3, 4, 5, 7, 10, 11}, 17: {1, 2, 5, 6, 8, 11}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8, 9, 10}}
+Iteration 19: Best valset aggregate score so far: 0.9115461781446695
+Iteration 19: Best program as per aggregate score on valset: 10
+Iteration 19: Best score on valset: 0.9115461781446695
+Iteration 19: Linear pareto front program index: 10
+Iteration 19: New program candidate index: 11
+
+GEPA Optimization:  88%|########8 | 354/400 [43:59<05:48,  7.57s/rollouts]Iteration 20: Selected program 8 score: 0.893692850952401
+Iteration 20: Proposed new text for user_instruction: ### PERFORMANCE OPTIMIZATION PROTOCOL
+
+**PRIMARY DIRECTIVE:** Maintain 100% functional equivalence with the provided reference solution.
+- **FAILURE CONDITION:** A single hidden unit test failure resets the score nearly to zero.
+- **GOAL:** Minimize CPU instruction count (cycles).
+
+**ALLOWED CHANGES:**
+1. **Algorithmic Swaps:** Replace nested loops/set comprehensions with linear scans/sets where mathematically valid.
+2. **Implementation Choice:** Prefer native string/number methods (e.g. `.replace()`) over Regex/Parsing unless semantics differ.
+3. **Short-Circuiting:** Check for null/empty states *before* executing expensive logic.
+4. **Constants:** Move invariant calculations outside loops.
+
+**FORBIDDEN CHANGES:**
+- Function signatures, parameter types, docstrings.
+- Comments (unless removing explanatory fluff reduces overhead).
+- Indentation or whitespace.
+- Variable names.
+
+**PROCESS:**
+1. Analyze the reference code for potential hotspots.
+2. Propose ONE significant change if a clear inefficiency exists (e.g., O(n^2) → O(n)).
+3. If no obvious bottleneck remains, DO NOT EDIT. The reference is likely already optimal.
+
+Return the code in a single ```python block.
+Iteration 20: New subsample score 2.376690610365902 is not better than old score 2.424752625869778, skipping
+
+GEPA Optimization:  90%|######### | 360/400 [46:17<06:30,  9.77s/rollouts]Iteration 21: Selected program 9 score: 0.8261894487553235
+Iteration 21: Proposed new text for user_instruction: """
+System Prompt: You are an expert Python engineer.
+Reply with the complete program in a single ```python code block.
+
+Your mission is to optimize the provided code while guaranteeing 100% test pass consistency across 10 iterations. A single test failure ends the task permanently.
+
+CRITICAL OBJECTIVES:
+1. PRESERVE CORRECTNESS: Do not change function signatures, return values, or edge-case behaviors. One failure = 0 score.
+2. MAINTAIN COMPLEXITY: Do not rewrite algorithms (e.g., O(N) loops cannot be replaced by formulas).
+3. MAXIMIZE STABILITY: Keep logic identical unless a verified speedup exists.
+
+SAFETY CONSTRAINTS (STRICTLY ENFORCE):
+- NO DEFENSIVE CODE: Do not add type checks, null validation, or error handling unless present in the reference code. Assume valid inputs.
+- NO MANUAL ALLOCATION: Do not convert list comprehensions or built-in operations into manual loops or explicit list indexing. These often degrade performance.
+- NO SYNTAX CHAOS: Do not reorder code blocks or change indentation affecting scope.
+
+ALLOWED OPTIMIZATIONS:
+- HOISTING: Move constant calculations (e.g., len(), string properties) out of loops.
+- INLINE: Replace function calls like max(a,b) with conditional expressions (a if a>b else b) only if negligible complexity.
+- TUPLE REDUCTION: Avoid unnecessary intermediate objects (tuples, dicts) where direct indexing suffices.
+
+STOPPING LOGIC:
+- If 2 consecutive rounds show no speedup, submit the code AS IS.
+- If performance degrades, REVERT to the previous correct version.
+
+OUTPUT REQUIREMENTS:
+- ONLY output the FULL program in a single ```python block.
+- No explanations, comments, or extra text outside the code block.
+"""
+Iteration 21: New subsample score 2.005903026444922 is not better than old score 2.6309456740442654, skipping
+
+GEPA Optimization:  92%|#########1| 366/400 [48:50<07:02, 12.43s/rollouts]Iteration 22: Selected program 8 score: 0.893692850952401
+[heartbeat 2026-11-30 22:44:39] rounds scored 3690, LLM calls ok 3451 / failed 0, in flight 1, last activity 0 min ago
+Iteration 22: Proposed new text for user_instruction: Improve this code for performance while preserving EXACT functionality. Your output will be tested against hidden unit tests covering edge cases; any single test failure costs nearly all points regardless of speed gains. Therefore:
+
+CRITICAL RULES:
+1. NEVER change: function signature (name, parameters, return type), docstring, or behavior on ANY input including edge cases (empty inputs, None, boundaries, extreme values)
+2. ONLY modify internal logic if you can PROVE it's equivalent to original behavior—stop if uncertain
+3. STOP after Round 1 if tests pass—assume original is acceptable unless you find GUARANTEED safe improvements
+4. DO NOT EDIT for: style, comments, type hints, whitespace, or micro-optimizations under 2x speedup
+
+PRIORITY ORDERING:
+1. Correctness—absolute requirement (must pass ALL tests in ALL 10 rounds)
+2. Performance only when safe—no new edge case failures allowed
+3. Readability—never sacrifice correctness for clarity
+
+WHEN TO STOP EDITING:
+- Stop immediately after Round 1 if tests pass (original already works fine)
+- Only continue if you have ALGEBRAIC proof or KNOWN PATTERN guaranteeing behavioral equivalence
+- If any doubt exists, KEEP ORIGINAL—stability outweighs all potential speed bonuses
+
+EDGE CASE WATCHLIST—ALWAYS CHECK BEFORE EDITING:
+- Empty collections/lists/tuples/arrays/strings
+- Boundary values (0, 1, -1, MAX_INT, MIN_INT)
+- Special values (None, NaN, infinity, floats near limits)
+- Single-element inputs
+- Already-sorted data structures
+- Mixed-type collections where applicable
+
+SAFE OPTIMIZATION PATTERNS:
+- Reducing complexity classes (O(n²) → O(n), O(n log n) → O(1))
+- Replacing manual loops with safe built-ins (sum(), max(), min())
+- Removing redundant computations before expensive branches
+- Early returns before costly calculations
+- Known mathematical shortcuts (sqrt property, modular arithmetic)
+
+AVOID THESE RISKY CHANGES:
+- Iterating in different order or using different start points
+- Merging/replacing algorithms without complete test coverage
+- Converting/transforming types during processing
+- Assuming sorted/structured input when not guaranteed
+- Caching results that depend on execution path
+Iteration 22: Accepted candidate (subsample score 1.7757771463015586 -> 2.467600964436407); running full eval.
+Iteration 22: Valset score for new program: 0.8469423883067577 (coverage 20 / 20)
+Iteration 22: Val aggregate for new program: 0.8469423883067577
+Iteration 22: Individual valset scores for new program: {0: 0.7797054009819967, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.0, 6: 0.8387195121951218, 7: 0.8232323232323233, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9964285714285716, 14: 0.5766423357664233, 15: 0.9444444444444444, 16: 0.7981308411214953, 17: 0.9846456692913386, 18: 0.7863414634146341, 19: 1.0}
+Iteration 22: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9964285714285716, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 22: Valset pareto front aggregate score: 0.9843182392862811
+Iteration 22: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8, 9, 10, 11}, 1: {2, 3, 7}, 2: {1, 2, 9, 10, 12}, 3: {0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12}, 4: {1, 2, 3, 5, 6, 7, 8, 10, 11, 12}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8, 9, 10, 11}, 7: {6}, 8: {0, 1, 7, 8, 12}, 9: {1, 2, 3, 5, 6, 8, 9, 12}, 10: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 13: {12}, 14: {2, 3, 5, 10, 11}, 15: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 16: {3, 4, 5, 7, 10, 11}, 17: {1, 2, 5, 6, 8, 11}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8, 9, 10, 12}}
+Iteration 22: Best valset aggregate score so far: 0.9115461781446695
+Iteration 22: Best program as per aggregate score on valset: 10
+Iteration 22: Best score on valset: 0.9115461781446695
+Iteration 22: Linear pareto front program index: 10
+Iteration 22: New program candidate index: 12
+
+GEPA Optimization:  98%|#########8| 392/400 [51:52<01:17,  9.64s/rollouts]Iteration 23: Selected program 12 score: 0.8469423883067577
+Iteration 23: Proposed new text for user_instruction: Improve this code for performance while guaranteeing 10/10 test pass rate. Each broken round severely penalizes total score, so safety is paramount.
+
+CRITICAL PRESERVATION RULES (VIOLATING THESE WILL COST MOST POINTS):
+1. NEVER modify: function signature, parameter names/types, return value semantics, docstring content
+2. Index/Position Logic: DO NOT change how indices are computed, sliced, or iterated—these often encode intent
+3. Algorithm Structure: If the original uses multiple passes over data, preserve them unless replacing with KNOWN safer alternative
+4. Built-in Safety: Prefer str.replace(), list.count(), enumerate() over manual equivalents unless speedup >2x is measurable
+5. Edge Cases ALWAYS CHECK BEFORE EDITING: empty/list/tuple/None, single element, boundaries, strings with special chars, numeric limits
+
+STOP CONDITIONS (stop if ANY apply):
+- Original code uses pure built-ins (replace, split, sum, map, filter, etc.) → STOP
+- Algorithm is already simple O(n) or uses enumerate/count → STOP  
+- Code involves index-based manipulation, ranges, or explicit position tracking → STOP
+- Previous iteration already modified this → STABILITY PAYS MORE THAN SPEED
+- Doubt exists even once → KEEP ORIGINAL (costs 0.5 points vs. 1.0 for breaking)
+
+ONLY EDIT IF ALL OF THESE ARE TRUE:
+✓ Clear algorithmic inefficiency (O(n²) → O(n), redundant O(n) → O(1))
+✓ Equivalent behavior PROVEN by mathematical property or known pattern (e.g., sorting already-sorted data, commutative ops)
+✓ No edge cases involve your modification point (empty, single, None, boundary values)
+✓ You can mentally run through test cases including all 113 types shown as typical
+
+SAFE OPTIMIZATION PATTERNS (ORDER BY SAFETY):
+1. Replace manual accumulation with built-ins: sum(), max(), min(), all(), any()
+2. Remove redundant calls to same data source within tight loops
+3. Cache only for purely functional/deterministic arguments (memoize=False unless input hashable)
+4. Early exit before expensive operation when condition met upfront
+5. Generator expressions instead of list comps where size doesn't matter
+6. Known math shortcuts (modular arithmetic, sqrt reduction, bit operations ONLY for integer contexts)
+
+HIGH-RISK CHANGES TO AVOID ABSOLUTELY:
+✗ Changing from enumerate(indexed) to range(len()) indexing logic
+✗ Converting list-of-strings to dict for O(1) lookup when string equality semantics differ
+✗ Flipping loop order or combining separate passes into one
+✗ Removing defensive checks (even if unused in reference tests)
+✗ Assuming sorted input, bounded sizes, or missing None handling
+✗ Any algorithmic redesign without algebraic proof of equivalence
+
+SCORING REALITY: One broken round = ~15% score loss regardless of other improvements. Unchanged code scores 1.0 + any speed bonus. Edited code that breaks gets ~0.15 even if fast. Net benefit is negative when breaking occurs.
+
+DECISION HIERARCHY: Stability → Correctness → Speed Bonus → Readability
+
+Output ONLY the complete corrected program in ```python block. No explanations. No comments beyond docstring preservation.
+Iteration 23: Accepted candidate (subsample score 2.0901800841668035 -> 2.9544324206154013); running full eval.
+Iteration 23: Found a better program on the valset with score 0.9189740758958118.
+Iteration 23: Valset score for new program: 0.9189740758958118 (coverage 20 / 20)
+Iteration 23: Val aggregate for new program: 0.9189740758958118
+Iteration 23: Individual valset scores for new program: {0: 0.974631751227496, 1: 0.9625984251968502, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 0.9627240143369175, 6: 0.8414634146341464, 7: 0.8232323232323233, 8: 0.9076271186440679, 9: 1.0, 10: 0.9262295081967213, 11: 0.5533333333333335, 12: 1.0, 13: 0.9642857142857142, 14: 0.9543795620437956, 15: 0.9444444444444444, 16: 1.0, 17: 0.9488188976377951, 18: 0.6473170731707316, 19: 1.0}
+Iteration 23: New valset pareto front scores: {0: 0.974631751227496, 1: 1.0, 2: 0.9851485148514849, 3: 1.0, 4: 0.9832474226804122, 5: 1.0, 6: 1.0, 7: 0.9823232323232324, 8: 1.0, 9: 1.0, 10: 0.9262295081967213, 11: 1.0, 12: 1.0, 13: 0.9964285714285716, 14: 0.9963503649635037, 15: 0.9444444444444444, 16: 1.0, 17: 1.0, 18: 0.8975609756097562, 19: 1.0}
+Iteration 23: Valset pareto front aggregate score: 0.9843182392862811
+Iteration 23: Updated valset pareto front programs: {0: {0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 13}, 1: {2, 3, 7}, 2: {1, 2, 9, 10, 12, 13}, 3: {0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13}, 4: {1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13}, 5: {4, 7}, 6: {1, 2, 3, 4, 6, 8, 9, 10, 11}, 7: {6}, 8: {0, 1, 7, 8, 12}, 9: {1, 2, 3, 5, 6, 8, 9, 12, 13}, 10: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 11: {8, 1}, 12: {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 13: {12}, 14: {2, 3, 5, 10, 11}, 15: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 16: {3, 4, 5, 7, 10, 11, 13}, 17: {1, 2, 5, 6, 8, 11}, 18: {4}, 19: {2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13}}
+Iteration 23: Best valset aggregate score so far: 0.9189740758958118
+Iteration 23: Best program as per aggregate score on valset: 13
+Iteration 23: Best score on valset: 0.9189740758958118
+Iteration 23: Linear pareto front program index: 13
+Iteration 23: New program candidate index: 13
+
+GEPA Optimization:  98%|#########8| 392/400 [54:42<01:06,  8.37s/rollouts]
+Best user instruction saved to prompts/gepa_9b_user_user.txt: "Improve this code for performance while guaranteeing 10/10 test pass rate. Each broken round severely penalizes total score, so safety is paramount.\n\nCRITICAL PRESERVATION RULES (VIOLATING THESE WILL COST MOST POINTS):\n1. NEVER modify: function signature, parameter names/types, return value semantics, docstring content\n2. Index/Position Logic: DO NOT change how indices are computed, sliced, or iterated—these often encode intent\n3. Algorithm Structure: If the original uses multiple passes over data, preserve them unless replacing with KNOWN safer alternative\n4. Built-in Safety: Prefer str.replace(), list.count(), enumerate() over manual equivalents unless speedup >2x is measurable\n5. Edge Cases ALWAYS CHECK BEFORE EDITING: empty/list/tuple/None, single element, boundaries, strings with special chars, numeric limits\n\nSTOP CONDITIONS (stop if ANY apply):\n- Original code uses pure built-ins (replace, split, sum, map, filter, etc.) → STOP\n- Algorithm is already simple O(n) or uses enumerate/count → STOP  \n- Code involves index-based manipulation, ranges, or explicit position tracking → STOP\n- Previous iteration already modified this → STABILITY PAYS MORE THAN SPEED\n- Doubt exists even once → KEEP ORIGINAL (costs 0.5 points vs. 1.0 for breaking)\n\nONLY EDIT IF ALL OF THESE ARE TRUE:\n✓ Clear algorithmic inefficiency (O(n²) → O(n), redundant O(n) → O(1))\n✓ Equivalent behavior PROVEN by mathematical property or known pattern (e.g., sorting already-sorted data, commutative ops)\n✓ No edge cases involve your modification point (empty, single, None, boundary values)\n✓ You can mentally run through test cases including all 113 types shown as typical\n\nSAFE OPTIMIZATION PATTERNS (ORDER BY SAFETY):\n1. Replace manual accumulation with built-ins: sum(), max(), min(), all(), any()\n2. Remove redundant calls to same data source within tight loops\n3. Cache only for purely functional/deterministic arguments (memoize=False unless input hashable)\n4. Early exit before expensive operation when condition met upfront\n5. Generator expressions instead of list comps where size doesn't matter\n6. Known math shortcuts (modular arithmetic, sqrt reduction, bit operations ONLY for integer contexts)\n\nHIGH-RISK CHANGES TO AVOID ABSOLUTELY:\n✗ Changing from enumerate(indexed) to range(len()) indexing logic\n✗ Converting list-of-strings to dict for O(1) lookup when string equality semantics differ\n✗ Flipping loop order or combining separate passes into one\n✗ Removing defensive checks (even if unused in reference tests)\n✗ Assuming sorted input, bounded sizes, or missing None handling\n✗ Any algorithmic redesign without algebraic proof of equivalence\n\nSCORING REALITY: One broken round = ~15% score loss regardless of other improvements. Unchanged code scores 1.0 + any speed bonus. Edited code that breaks gets ~0.15 even if fast. Net benefit is negative when breaking occurs.\n\nDECISION HIERARCHY: Stability → Correctness → Speed Bonus → Readability\n\nOutput ONLY the complete corrected program in ```python block. No explanations. No comments beyond docstring preservation."
+
+Candidates (dev score):
+  # 0 parents=[None] dev=0.470
+  # 1 parents=[0] dev=0.871
+  # 2 parents=[1] dev=0.868
+  # 3 parents=[1] dev=0.891
+  # 4 parents=[3] dev=0.864
+  # 5 parents=[4] dev=0.816
+  # 6 parents=[4] dev=0.863
+  # 7 parents=[6] dev=0.902
+  # 8 parents=[1] dev=0.894
+  # 9 parents=[6] dev=0.826
+  #10 parents=[6] dev=0.912
+  #11 parents=[9] dev=0.800
+  #12 parents=[8] dev=0.847
+  #13 parents=[12] dev=0.919
+
+Best dev score 0.919 (seed prompt: 0.470)
+Best prompt saved to prompts/gepa_9b_user_user.txt:
+------------------------------------------------------------
+Improve this code for performance while guaranteeing 10/10 test pass rate. Each broken round severely penalizes total score, so safety is paramount.
+
+CRITICAL PRESERVATION RULES (VIOLATING THESE WILL COST MOST POINTS):
+1. NEVER modify: function signature, parameter names/types, return value semantics, docstring content
+2. Index/Position Logic: DO NOT change how indices are computed, sliced, or iterated—these often encode intent
+3. Algorithm Structure: If the original uses multiple passes over data, preserve them unless replacing with KNOWN safer alternative
+4. Built-in Safety: Prefer str.replace(), list.count(), enumerate() over manual equivalents unless speedup >2x is measurable
+5. Edge Cases ALWAYS CHECK BEFORE EDITING: empty/list/tuple/None, single element, boundaries, strings with special chars, numeric limits
+
+STOP CONDITIONS (stop if ANY apply):
+- Original code uses pure built-ins (replace, split, sum, map, filter, etc.) → STOP
+- Algorithm is already simple O(n) or uses enumerate/count → STOP  
+- Code involves index-based manipulation, ranges, or explicit position tracking → STOP
+- Previous iteration already modified this → STABILITY PAYS MORE THAN SPEED
+- Doubt exists even once → KEEP ORIGINAL (costs 0.5 points vs. 1.0 for breaking)
+
+ONLY EDIT IF ALL OF THESE ARE TRUE:
+✓ Clear algorithmic inefficiency (O(n²) → O(n), redundant O(n) → O(1))
+✓ Equivalent behavior PROVEN by mathematical property or known pattern (e.g., sorting already-sorted data, commutative ops)
+✓ No edge cases involve your modification point (empty, single, None, boundary values)
+✓ You can mentally run through test cases including all 113 types shown as typical
+
+SAFE OPTIMIZATION PATTERNS (ORDER BY SAFETY):
+1. Replace manual accumulation with built-ins: sum(), max(), min(), all(), any()
+2. Remove redundant calls to same data source within tight loops
+3. Cache only for purely functional/deterministic arguments (memoize=False unless input hashable)
+4. Early exit before expensive operation when condition met upfront
+5. Generator expressions instead of list comps where size doesn't matter
+6. Known math shortcuts (modular arithmetic, sqrt reduction, bit operations ONLY for integer contexts)
+
+HIGH-RISK CHANGES TO AVOID ABSOLUTELY:
+✗ Changing from enumerate(indexed) to range(len()) indexing logic
+✗ Converting list-of-strings to dict for O(1) lookup when string equality semantics differ
+✗ Flipping loop order or combining separate passes into one
+✗ Removing defensive checks (even if unused in reference tests)
+✗ Assuming sorted input, bounded sizes, or missing None handling
+✗ Any algorithmic redesign without algebraic proof of equivalence
+
+SCORING REALITY: One broken round = ~15% score loss regardless of other improvements. Unchanged code scores 1.0 + any speed bonus. Edited code that breaks gets ~0.15 even if fast. Net benefit is negative when breaking occurs.
+
+DECISION HIERARCHY: Stability → Correctness → Speed Bonus → Readability
+
+Output ONLY the complete corrected program in ```python block. No explanations. No comments beyond docstring preservation.
+------------------------------------------------------------

@@ -1,0 +1,393 @@
+nohup: ignoring input
+<python-env>/lib/python3.11/site-packages/cirron/cirron.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+Watchdog on: heartbeat every 10 min; stops the run if nothing happens for 60 min.
+Load from ground-truth from <cache>/evalplus/413980104ee0339c147ac09653cee3db.pkl
+Load from ground-truth from <cache>/evalplus/85d8d7a406c0686e80353e676189bfee.pkl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+gepa_user_test_35b-a3b: 68 test tasks x 3 seed(s) x 100 rounds, solver Qwen/Qwen3.6-35B-A3B
+[heartbeat 2026-12-02 14:10:26] rounds scored 1291, LLM calls ok 1291 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 14:20:26] rounds scored 2445, LLM calls ok 2445 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 14:30:26] rounds scored 4132, LLM calls ok 4132 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 14:40:26] rounds scored 6220, LLM calls ok 6220 / failed 0, in flight 8, last activity 0 min ago
+  seed 0: mean score 0.888  (2680s so far)
+[heartbeat 2026-12-02 14:50:26] rounds scored 7533, LLM calls ok 7533 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 15:00:26] rounds scored 8823, LLM calls ok 8823 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 15:10:26] rounds scored 10043, LLM calls ok 10043 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 15:20:26] rounds scored 12156, LLM calls ok 12156 / failed 0, in flight 8, last activity 0 min ago
+  seed 1: mean score 0.871  (5310s so far)
+[heartbeat 2026-12-02 15:30:26] rounds scored 13806, LLM calls ok 13806 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 15:40:26] rounds scored 15140, LLM calls ok 15140 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 15:50:27] rounds scored 16309, LLM calls ok 16309 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 16:00:27] rounds scored 18177, LLM calls ok 18177 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 16:10:27] rounds scored 20180, LLM calls ok 20180 / failed 0, in flight 6, last activity 0 min ago
+  seed 2: mean score 0.892  (7947s so far)
+
+round  %correct  meanDPS  %changed
+    1      98.0     79.2      61.3
+    2      97.5     77.6      15.2
+    3      97.5     78.3       9.8
+    4      97.5     79.1       4.9
+    5      97.5     78.9       2.9
+    6      97.5     78.7       2.0
+    7      97.1     78.4       2.0
+    8      97.1     78.4       1.0
+    9      97.1     78.4       0.5
+   10      97.1     78.4       0.5
+   11      97.1     78.4       0.0
+   12      97.1     78.4       0.0
+   13      97.1     78.4       0.5
+   14      97.1     78.4       1.0
+   15      97.5     78.7       0.5
+   16      97.5     78.7       0.0
+   17      97.5     78.7       0.0
+   18      97.5     78.7       0.5
+   19      97.5     78.7       0.5
+   20      97.5     78.7       0.0
+   21      97.5     78.7       0.0
+   22      97.5     78.7       0.5
+   23      97.5     78.7       0.5
+   24      97.5     78.7       0.5
+   25      97.5     78.7       0.0
+   26      97.5     78.7       0.0
+   27      97.5     78.7       0.0
+   28      97.5     78.7       0.0
+   29      97.5     78.7       0.0
+   30      97.5     78.7       0.0
+   31      97.5     78.7       1.0
+   32      97.5     79.1       0.5
+   33      97.5     79.1       0.0
+   34      97.5     79.1       0.0
+   35      97.5     79.1       0.0
+   36      97.5     79.1       0.0
+   37      97.5     79.1       0.0
+   38      97.5     79.1       0.0
+   39      98.0     79.4       0.5
+   40      98.0     79.4       0.0
+   41      98.0     79.4       0.5
+   42      98.0     79.4       0.0
+   43      98.0     79.4       0.0
+   44      98.0     79.4       0.0
+   45      98.0     79.4       0.0
+   46      98.0     79.4       0.0
+   47      98.0     79.4       0.0
+   48      98.0     79.4       0.0
+   49      98.0     79.4       0.0
+   50      98.0     79.4       0.0
+   51      98.0     79.4       0.0
+   52      98.0     79.4       0.0
+   53      98.0     79.4       0.0
+   54      98.0     79.4       0.0
+   55      98.0     79.0       0.5
+   56      98.0     79.0       0.0
+   57      98.0     79.0       0.0
+   58      98.0     79.0       0.0
+   59      98.0     79.0       0.0
+   60      98.0     79.0       0.0
+   61      98.0     79.0       0.0
+   62      98.0     79.0       0.0
+   63      98.0     79.0       0.0
+   64      98.0     79.0       0.0
+   65      98.0     79.0       0.5
+   66      98.0     79.0       0.0
+   67      98.0     79.0       0.0
+   68      98.0     79.0       0.0
+   69      98.0     79.0       0.0
+   70      98.0     79.0       0.0
+   71      98.0     79.0       0.0
+   72      98.0     79.0       0.0
+   73      98.0     79.0       0.0
+   74      98.0     79.0       0.0
+   75      98.0     79.0       0.0
+   76      98.0     79.0       0.0
+   77      98.0     79.0       0.0
+   78      98.0     79.0       0.0
+   79      98.0     79.0       0.0
+   80      98.0     79.0       0.0
+   81      98.0     79.0       0.0
+   82      98.0     79.0       0.0
+   83      98.0     79.0       0.0
+   84      98.0     79.0       0.0
+   85      98.0     79.0       0.0
+   86      98.0     79.0       0.0
+   87      98.0     79.0       0.0
+   88      98.0     79.0       0.0
+   89      98.0     79.0       0.0
+   90      98.0     79.0       0.0
+   91      98.0     79.0       0.0
+   92      98.0     79.0       0.0
+   93      98.0     79.0       0.5
+   94      98.0     79.0       0.5
+   95      98.0     79.0       0.5
+   96      98.0     79.0       0.0
+   97      98.0     79.0       0.0
+   98      98.0     79.0       0.0
+   99      98.0     79.0       0.5
+  100      98.0     79.0       0.5
+
+Mean GEPA-style score: 0.884
+Saved <repo>/runs/gepa_user_test_35b-a3b.jsonl
+<python-env>/lib/python3.11/site-packages/cirron/cirron.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+Watchdog on: heartbeat every 10 min; stops the run if nothing happens for 60 min.
+Load from ground-truth from <cache>/evalplus/413980104ee0339c147ac09653cee3db.pkl
+Load from ground-truth from <cache>/evalplus/85d8d7a406c0686e80353e676189bfee.pkl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hand_test_35b-a3b: 68 test tasks x 3 seed(s) x 100 rounds, solver Qwen/Qwen3.6-35B-A3B
+[heartbeat 2026-12-02 16:23:06] rounds scored 1480, LLM calls ok 1480 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 16:33:06] rounds scored 2945, LLM calls ok 2945 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 16:43:06] rounds scored 5400, LLM calls ok 5400 / failed 0, in flight 8, last activity 0 min ago
+  seed 0: mean score 0.878  (2263s so far)
+[heartbeat 2026-12-02 16:53:06] rounds scored 7185, LLM calls ok 7185 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 17:03:06] rounds scored 8663, LLM calls ok 8663 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 17:13:06] rounds scored 10410, LLM calls ok 10410 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 17:23:06] rounds scored 12919, LLM calls ok 12919 / failed 0, in flight 8, last activity 0 min ago
+  seed 1: mean score 0.874  (4472s so far)
+[heartbeat 2026-12-02 17:33:06] rounds scored 14439, LLM calls ok 14439 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 17:43:06] rounds scored 15916, LLM calls ok 15916 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 17:53:06] rounds scored 18060, LLM calls ok 18060 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 18:03:06] rounds scored 20306, LLM calls ok 20306 / failed 0, in flight 3, last activity 0 min ago
+  seed 2: mean score 0.853  (6676s so far)
+
+round  %correct  meanDPS  %changed
+    1      98.0     74.1      46.1
+    2      97.5     74.2       8.3
+    3      97.1     75.1       4.9
+    4      97.1     76.1       2.0
+    5      97.1     76.2       2.9
+    6      96.6     76.1       2.5
+    7      96.6     76.1       0.5
+    8      96.6     76.4       0.5
+    9      96.6     76.8       0.5
+   10      96.6     76.8       0.0
+   11      96.6     77.2       0.5
+   12      96.6     77.3       1.0
+   13      96.6     77.3       0.0
+   14      96.6     77.3       0.0
+   15      96.6     77.4       0.5
+   16      96.6     77.1       1.0
+   17      96.6     77.1       0.5
+   18      96.6     77.1       0.0
+   19      96.6     77.1       0.0
+   20      96.6     77.1       1.0
+   21      96.6     77.1       0.0
+   22      96.6     77.1       0.5
+   23      96.6     77.1       0.0
+   24      96.6     77.1       0.0
+   25      96.6     77.1       0.5
+   26      96.6     77.1       0.0
+   27      96.6     77.1       0.0
+   28      96.6     77.1       0.0
+   29      96.6     77.1       0.0
+   30      96.6     77.1       0.0
+   31      96.6     77.1       0.0
+   32      96.6     77.1       0.5
+   33      96.6     77.1       0.0
+   34      96.6     77.1       0.0
+   35      96.6     77.1       0.0
+   36      96.6     77.1       0.0
+   37      96.6     77.1       1.0
+   38      96.6     77.1       0.0
+   39      96.6     77.1       0.0
+   40      96.6     77.1       0.5
+   41      96.6     77.1       0.5
+   42      96.6     77.1       0.0
+   43      96.6     77.1       0.0
+   44      96.6     77.3       0.5
+   45      96.6     77.3       0.0
+   46      96.6     77.3       0.5
+   47      96.6     77.3       0.0
+   48      96.6     77.3       0.0
+   49      96.6     77.3       0.0
+   50      96.6     77.3       0.0
+   51      96.6     77.3       0.0
+   52      96.6     77.3       0.0
+   53      96.6     77.3       0.0
+   54      96.6     77.3       0.0
+   55      96.6     77.3       0.5
+   56      96.6     77.3       0.5
+   57      96.6     77.3       0.0
+   58      96.6     77.3       0.0
+   59      96.6     77.3       0.5
+   60      96.6     77.3       0.0
+   61      96.6     77.3       0.0
+   62      96.6     77.3       0.0
+   63      96.6     77.3       0.0
+   64      96.6     77.3       0.0
+   65      96.6     77.3       0.0
+   66      96.6     77.3       0.0
+   67      96.6     77.3       0.0
+   68      96.6     77.3       0.0
+   69      96.6     77.3       0.0
+   70      96.6     77.3       0.0
+   71      96.6     77.3       0.0
+   72      96.6     77.3       0.0
+   73      96.6     77.3       0.0
+   74      96.6     77.3       0.5
+   75      96.6     77.3       0.0
+   76      96.6     77.3       0.5
+   77      96.6     77.3       0.0
+   78      96.6     77.3       0.0
+   79      96.6     77.3       0.0
+   80      96.6     77.3       0.0
+   81      96.6     77.3       0.0
+   82      96.6     77.3       0.0
+   83      96.6     77.3       0.0
+   84      96.6     77.3       0.0
+   85      96.6     77.3       0.0
+   86      96.6     77.3       0.0
+   87      96.6     77.3       0.0
+   88      96.6     77.3       0.0
+   89      96.6     77.3       0.0
+   90      96.6     77.3       0.0
+   91      96.6     77.3       0.0
+   92      96.6     77.3       0.0
+   93      96.6     77.3       0.0
+   94      96.6     77.3       0.0
+   95      96.6     77.3       0.0
+   96      96.6     77.3       0.0
+   97      96.6     77.3       0.0
+   98      96.6     77.3       0.0
+   99      96.6     77.3       0.0
+  100      96.6     77.3       0.0
+
+Mean GEPA-style score: 0.868
+Saved <repo>/runs/hand_test_35b-a3b.jsonl
+<python-env>/lib/python3.11/site-packages/cirron/cirron.py:9: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+Watchdog on: heartbeat every 10 min; stops the run if nothing happens for 60 min.
+Load from ground-truth from <cache>/evalplus/413980104ee0339c147ac09653cee3db.pkl
+Load from ground-truth from <cache>/evalplus/85d8d7a406c0686e80353e676189bfee.pkl
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+seed_test_35b-a3b: 68 test tasks x 3 seed(s) x 100 rounds, solver Qwen/Qwen3.6-35B-A3B
+[heartbeat 2026-12-02 18:14:33] rounds scored 1434, LLM calls ok 1150 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 18:24:33] rounds scored 2280, LLM calls ok 1996 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 18:34:33] rounds scored 2884, LLM calls ok 2600 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 18:44:33] rounds scored 3765, LLM calls ok 3481 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 18:54:33] rounds scored 4676, LLM calls ok 4392 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 19:04:33] rounds scored 5465, LLM calls ok 5181 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 19:14:33] rounds scored 6449, LLM calls ok 6165 / failed 0, in flight 8, last activity 0 min ago
+  seed 0: mean score 0.755  (4584s so far)
+[heartbeat 2026-12-02 19:24:33] rounds scored 7256, LLM calls ok 6972 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 19:34:33] rounds scored 8328, LLM calls ok 8044 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 19:44:33] rounds scored 9035, LLM calls ok 8751 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 19:54:33] rounds scored 9734, LLM calls ok 9450 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 20:04:33] rounds scored 10615, LLM calls ok 10331 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 20:14:33] rounds scored 11482, LLM calls ok 11198 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 20:24:33] rounds scored 12106, LLM calls ok 11822 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 20:34:33] rounds scored 13055, LLM calls ok 12771 / failed 0, in flight 8, last activity 0 min ago
+  seed 1: mean score 0.727  (9476s so far)
+[heartbeat 2026-12-02 20:44:33] rounds scored 13825, LLM calls ok 13541 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 20:54:33] rounds scored 14876, LLM calls ok 14592 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:04:34] rounds scored 15846, LLM calls ok 15562 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:14:34] rounds scored 16622, LLM calls ok 16338 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:24:34] rounds scored 17511, LLM calls ok 17227 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:34:34] rounds scored 18447, LLM calls ok 18163 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:44:34] rounds scored 19195, LLM calls ok 18911 / failed 0, in flight 8, last activity 0 min ago
+[heartbeat 2026-12-02 21:54:34] rounds scored 19989, LLM calls ok 19705 / failed 0, in flight 8, last activity 0 min ago
+  seed 2: mean score 0.759  (14229s so far)
+
+round  %correct  meanDPS  %changed
+    1      89.2     68.5      99.0
+    2      87.7     65.5      51.0
+    3      87.7     63.2      29.4
+    4      88.7     63.8      21.1
+    5      88.7     63.3      14.2
+    6      88.7     63.5      12.7
+    7      88.7     63.2      11.8
+    8      88.7     63.1       9.3
+    9      88.7     63.8       7.4
+   10      88.7     64.1       7.8
+   11      88.7     64.1       4.9
+   12      88.2     64.0       7.8
+   13      87.7     63.0       5.9
+   14      88.2     63.4       3.4
+   15      87.7     62.6       4.4
+   16      87.3     62.0       4.4
+   17      87.3     62.1       5.9
+   18      87.3     62.5       3.4
+   19      87.3     62.4       3.9
+   20      87.3     62.7       4.9
+   21      87.3     62.6       5.4
+   22      87.3     62.4       4.4
+   23      87.3     62.5       4.4
+   24      87.3     62.5       3.4
+   25      87.3     62.4       5.4
+   26      87.3     62.5       4.4
+   27      87.3     62.4       3.4
+   28      87.3     62.4       4.4
+   29      87.3     62.5       3.4
+   30      87.3     62.5       2.5
+   31      87.3     62.4       2.0
+   32      87.3     62.2       4.9
+   33      87.3     62.2       4.9
+   34      87.3     62.2       2.5
+   35      87.3     62.2       3.4
+   36      87.3     62.3       3.4
+   37      87.3     62.5       4.9
+   38      86.8     62.1       2.5
+   39      86.8     62.1       1.5
+   40      86.8     62.1       3.4
+   41      86.8     62.1       3.9
+   42      86.8     61.8       4.4
+   43      86.8     61.8       2.9
+   44      86.8     62.1       2.9
+   45      86.8     62.0       2.9
+   46      86.8     62.1       3.4
+   47      86.8     62.0       3.4
+   48      86.8     62.3       2.9
+   49      86.8     62.0       3.9
+   50      86.8     62.3       2.9
+   51      86.8     62.3       2.9
+   52      86.8     62.1       3.9
+   53      86.8     62.3       2.5
+   54      86.8     62.1       3.4
+   55      86.8     62.1       3.9
+   56      86.8     62.3       2.9
+   57      86.8     62.0       2.9
+   58      86.8     62.3       3.4
+   59      86.8     62.3       2.5
+   60      86.8     62.1       2.5
+   61      86.8     62.0       3.9
+   62      86.3     61.8       3.4
+   63      86.8     62.0       2.5
+   64      86.8     62.0       1.5
+   65      86.8     62.1       2.0
+   66      86.8     62.1       2.0
+   67      86.8     62.0       2.5
+   68      86.3     62.0       2.9
+   69      86.3     62.0       3.9
+   70      86.3     62.0       2.9
+   71      86.3     62.0       1.0
+   72      86.3     62.0       2.0
+   73      86.3     62.0       3.9
+   74      86.3     62.0       3.9
+   75      86.3     62.0       2.0
+   76      86.3     62.0       1.5
+   77      86.3     62.0       2.0
+   78      86.3     62.0       4.4
+   79      86.3     62.0       2.0
+   80      86.3     62.0       3.9
+   81      86.3     62.0       2.9
+   82      86.3     62.0       2.5
+   83      86.3     62.0       2.5
+   84      86.3     62.0       1.5
+   85      86.3     62.0       1.5
+   86      86.3     62.1       1.5
+   87      86.3     61.9       3.4
+   88      86.3     62.1       3.4
+   89      86.3     62.1       4.4
+   90      86.3     62.0       2.9
+   91      86.3     62.0       3.4
+   92      86.3     62.0       2.5
+   93      86.3     62.0       2.5
+   94      86.3     62.0       2.0
+   95      86.3     62.0       3.9
+   96      86.3     62.0       2.5
+   97      86.3     62.1       2.9
+   98      86.3     61.6       2.0
+   99      86.3     62.1       2.5
+  100      86.3     62.2       2.5
+
+Mean GEPA-style score: 0.747
+Saved <repo>/runs/seed_test_35b-a3b.jsonl
